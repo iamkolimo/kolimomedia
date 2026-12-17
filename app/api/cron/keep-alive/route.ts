@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import { getSupabase } from "@/lib/supabase";
 
 // Supabase's free tier pauses a project after ~7 days with no database
-// activity. Vercel Cron hits this route weekly so the project never goes
-// to sleep between real visits. See vercel.json for the schedule.
+// activity. Vercel Cron hits this route so the project never goes
+// to sleep between real visits. It runs daily: a weekly ping sits right on
+// the 7-day cutoff and let the project pause. See vercel.json.
 export async function GET(request: Request) {
   const userAgent = request.headers.get("user-agent") ?? "";
   if (!userAgent.startsWith("vercel-cron/")) {
