@@ -7,7 +7,7 @@ export const site = {
     "Kolimo Multimedia is a creative agency and media company in Nigeria. Brand films, photography, digital marketing, branding, and web design. Building brands worth watching since 2014.",
   shortDescription:
     "A creative agency and media company in Nigeria. We build brands through photography, video, branding, and design. Since 2014.",
-  email: "hello@kolimomedia.com",
+  email: "info@kolimomedia.com",
   notificationEmail: "kolimomedia@gmail.com",
   location: "Nigeria",
   founded: 2014,

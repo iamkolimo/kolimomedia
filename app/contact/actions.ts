@@ -123,7 +123,8 @@ export async function submitContact(
       message,
     });
     try {
-      await resend.emails.send({
+      // Resend reports API failures in the result instead of throwing.
+      const { error: sendError } = await resend.emails.send({
         from: "Kolimo Contact Form <onboarding@resend.dev>",
         to: site.notificationEmail,
         replyTo: email,
@@ -131,6 +132,7 @@ export async function submitContact(
         html,
         text,
       });
+      if (sendError) throw sendError;
     } catch (e) {
       console.error("[contact] Failed to send notification email:", e);
     }
