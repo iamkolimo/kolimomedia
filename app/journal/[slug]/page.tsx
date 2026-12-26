@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Cta } from "@/components/cta";
+import { formatDate } from "@/lib/format";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/journal";
 import { site } from "@/lib/site";
 
@@ -37,14 +39,6 @@ export async function generateMetadata({
   };
 }
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-NG", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export default async function PostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -70,33 +64,22 @@ export default async function PostPage({ params }: PageProps) {
 
   return (
     <>
-      <article>
-        <header className="border-b border-border/60">
-          <div className="mx-auto max-w-3xl px-6 pb-12 pt-20 lg:px-10 lg:pb-16 lg:pt-32">
-            <Link
-              href="/journal"
-              className="font-mono text-xs uppercase tracking-widest text-muted hover:text-accent"
-            >
-              ← Journal
-            </Link>
-            <h1 className="mt-6 text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-              {post.title}
-            </h1>
-            <div className="mt-6 flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted">
-              <time dateTime={post.publishedAt}>
-                {formatDate(post.publishedAt)}
-              </time>
-              <span aria-hidden>·</span>
-              <span>{post.readingTime}</span>
-            </div>
-          </div>
+      <article className="gutter bg-paper pb-24 pt-[calc(var(--header-h)+3rem)] lg:pb-36 lg:pt-[calc(var(--header-h)+5rem)]">
+        <header>
+          <Link href="/journal" className="link text-lg font-semibold">
+            Journal
+          </Link>
+          <h1 className="display mt-8 max-w-[18ch] text-[clamp(2.5rem,7vw,6.75rem)]">
+            {post.title}
+          </h1>
+          <p className="mt-8 text-lg text-ink/70">
+            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            , {post.readingTime}
+          </p>
         </header>
-
-        <section>
-          <div className="mx-auto max-w-3xl px-6 py-16 lg:px-10 lg:py-20 [&_h2]:mt-14 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-tight [&_h2]:text-foreground [&_h3]:mt-10 [&_h3]:text-lg [&_h3]:font-medium [&_h3]:tracking-tight [&_h3]:text-foreground [&_p]:mt-6 [&_p]:text-lg [&_p]:leading-relaxed [&_p]:text-foreground/80 [&_em]:italic [&_em]:text-foreground/90 [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:opacity-80">
-            {post.body}
-          </div>
-        </section>
+        <div className="prose-kolimo mt-14 max-w-[66ch] lg:ml-[33.333%] lg:mt-20">
+          {post.body}
+        </div>
       </article>
 
       <script
@@ -104,23 +87,9 @@ export default async function PostPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
 
-      <section className="border-t border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-md text-balance text-lg text-foreground/80">
-              Have a brief that needs a fresh set of eyes? We&rsquo;d love to
-              read it.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90"
-            >
-              Start a project
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Cta title="Got a brief?">
+        If it needs a fresh set of eyes, we&rsquo;d love to read it.
+      </Cta>
     </>
   );
 }

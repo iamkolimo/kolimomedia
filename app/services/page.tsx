@@ -1,6 +1,8 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Cta } from "@/components/cta";
 import { services } from "@/lib/site";
+import { serviceVisuals } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Creative Agency Services in Nigeria",
@@ -12,80 +14,67 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-6 pb-20 pt-20 lg:px-10 lg:pb-28 lg:pt-32">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            Services
-          </p>
-          <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            One studio. Four disciplines that talk to each other.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            A creative agency and media company working with brands across
-            Nigeria. We pick the right combination for the job. Sometimes
-            one service is enough,
-            sometimes the whole stack pulls together. Either way, you&apos;re
-            working with one team.
-          </p>
-        </div>
+      <section className="gutter bg-paper pb-20 pt-[calc(var(--header-h)+3rem)] lg:pb-32 lg:pt-[calc(var(--header-h)+6rem)]">
+        <h1 className="display max-w-[14ch] text-[clamp(3rem,9.4vw,9.5rem)]">
+          Four disciplines that talk to each other.
+        </h1>
+        <p className="mt-10 max-w-[56ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+          A creative agency and media company working with brands across
+          Nigeria. Sometimes one service is enough, sometimes the whole stack
+          pulls together. Either way, you&apos;re working with one team.
+        </p>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="space-y-px overflow-hidden rounded-2xl border border-border bg-border">
-            {services.map((service, i) => (
-              <article
-                key={service.slug}
-                className="grid gap-6 bg-background p-8 md:grid-cols-12 md:gap-10 md:p-12"
-              >
-                <div className="md:col-span-1">
-                  <span className="font-mono text-sm text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div className="md:col-span-5">
-                  <h2 className="text-2xl font-medium tracking-tight md:text-3xl">
-                    {service.title}
-                  </h2>
-                  <p className="mt-4 text-base leading-relaxed text-foreground/70">
-                    {service.summary}
-                  </p>
-                </div>
-                <div className="md:col-span-6">
-                  <p className="font-mono text-xs uppercase tracking-widest text-muted">
-                    What you get
-                  </p>
-                  <ul className="mt-4 grid grid-cols-2 gap-3 text-sm">
-                    {service.deliverables.map((d) => (
-                      <li
-                        key={d}
-                        className="flex items-center gap-2 text-foreground/80"
-                      >
-                        <span className="size-1 rounded-full bg-accent" aria-hidden />
-                        {d}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <div className="mt-16 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-md text-balance text-lg text-foreground/80">
-              Not sure which service fits? Tell us about your project and
-              we&apos;ll point you in the right direction.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90"
+      {services.map((service, i) => {
+        const { still, color } = serviceVisuals[service.slug];
+        return (
+          <section
+            key={service.slug}
+            id={service.slug}
+            style={{ backgroundColor: color }}
+            className="grid text-ink lg:min-h-[88svh] lg:grid-cols-12"
+          >
+            <div
+              className={`frame aspect-[4/5] lg:col-span-5 lg:aspect-auto ${
+                i % 2 ? "lg:order-last" : ""
+              }`}
             >
-              Get in touch
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+              <Image
+                src={still.src}
+                alt={still.alt}
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="gutter flex flex-col justify-between gap-14 py-12 lg:col-span-7 lg:py-14">
+              <div>
+                <h2 className="display text-[clamp(2.75rem,7.2vw,7.5rem)]">
+                  {service.title}
+                </h2>
+                <p className="mt-6 max-w-[48ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+                  {service.summary}
+                </p>
+              </div>
+              <ul>
+                {service.deliverables.map((d) => (
+                  <li
+                    key={d}
+                    className="border-t-2 border-ink py-3 text-xl font-semibold lg:text-2xl"
+                  >
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
+
+      <Cta title="Not sure which one fits?" label="Get in touch">
+        Tell us about your project and we&apos;ll point you in the right
+        direction.
+      </Cta>
     </>
   );
 }

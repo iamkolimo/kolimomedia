@@ -1,34 +1,283 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --muted: #8a8a8a;
-  --border: #1f1f1f;
-  --accent: #d4a447;
-  --accent-foreground: #0a0a0a;
+  --ink: oklch(0.17 0.01 60);
+  --paper: oklch(0.985 0.003 80);
+  --marigold: #ffb021;
+  --header-h: 4.5rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-marigold: var(--marigold);
+  --font-sans: var(--font-archivo);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html,
-body {
-  background: var(--background);
-  color: var(--foreground);
+html {
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--ink);
+  color: var(--marigold);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+@layer components {
+  .gutter {
+    padding-inline: clamp(1.25rem, 3.4vw, 3.5rem);
+  }
+
+  /* Archivo's width axis is the voice: slightly narrow and heavy at rest. */
+  .display {
+    font-weight: 780;
+    font-stretch: 88%;
+    letter-spacing: -0.035em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+    transition: text-decoration-color 200ms;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding-inline: 1.6rem;
+    font-weight: 650;
+    white-space: nowrap;
+    background: var(--ink);
+    color: var(--paper);
+    transition:
+      background-color 200ms,
+      color 200ms,
+      scale 160ms var(--ease-out-expo);
+  }
+  .btn:active {
+    scale: 0.98;
+  }
+  .btn svg {
+    transition: translate 300ms var(--ease-out-expo);
+  }
+  .btn-invert {
+    background: var(--marigold);
+    color: var(--ink);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+
+  .prose-kolimo {
+    font-size: 1.1875rem;
+    line-height: 1.65;
+  }
+  .prose-kolimo > * + * {
+    margin-top: 1.4em;
+  }
+  .prose-kolimo h2 {
+    margin-top: 2em;
+    font-size: 2rem;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+  .prose-kolimo h3 {
+    margin-top: 1.8em;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .prose-kolimo h2 + *,
+  .prose-kolimo h3 + * {
+    margin-top: 0.7em;
+  }
+  .prose-kolimo a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid color-mix(in oklab, var(--ink) 45%, transparent);
+    border-radius: 0;
+    background: transparent;
+    padding-block: 0.75rem;
+    font-size: 1.125rem;
+    color: var(--ink);
+    transition: border-color 200ms;
+  }
+  .field:hover,
+  .field:focus {
+    border-color: var(--ink);
+  }
+  .field:focus {
+    outline: none;
+    box-shadow: 0 2px 0 0 var(--ink);
+  }
+  .field::placeholder {
+    color: color-mix(in oklab, var(--ink) 62%, transparent);
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover svg {
+    translate: 4px 0;
+  }
+  .btn-ghost:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+/* The hero ground follows the shot on screen. */
+.stage {
+  --ground: var(--marigold);
+  background-color: var(--ground);
+  transition: background-color 1100ms cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* "brands worth" is the longest line at about 5.4em, so the size comes from
+   whatever width the reel leaves beside it, capped by viewport height. */
+.hero-title {
+  font-size: clamp(3rem, 16vw, 9rem);
+  line-height: 0.9;
+}
+.hero-reel {
+  width: 100%;
+}
+@media (min-width: 64rem) {
+  .stage {
+    --gut: clamp(1.25rem, 3.4vw, 3.5rem);
+    --reel-h: clamp(34rem, 100svh - var(--header-h) - var(--gut), 68rem);
+    --reel-w: min(38vw, var(--reel-h) * 9 / 16);
+  }
+  .hero-reel {
+    width: var(--reel-w);
+    height: var(--reel-h);
+    aspect-ratio: auto;
+  }
+  .hero-title {
+    font-size: min(
+      18.5svh,
+      (100vw - var(--gut) * 2 - 3.5rem - var(--reel-w)) / 5.55
+    );
+  }
+}
+
+/* Service index: the open row stretches, like a frame changing ratio. */
+.service-title {
+  font-stretch: 70%;
+  transition: font-stretch 600ms var(--ease-out-expo);
+}
+.service-row[data-active="true"] .service-title {
+  font-stretch: 112%;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .line > span {
+    animation: rise 900ms var(--ease-out-expo) backwards;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  .unveil {
+    animation: unveil 1100ms var(--ease-out-expo) 120ms backwards;
+  }
+  .fade-late {
+    animation: fade 700ms ease-out 480ms backwards;
+  }
+
+  /* Frames ease out of a slight push-in as they scroll into view. Browsers
+     without scroll timelines just show the image. */
+  @supports (animation-timeline: view()) {
+    .frame > img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+/* Masks for the headline lines; the padding keeps descenders from clipping. */
+.line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
+}
+.line > span {
+  display: block;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in oklab, currentColor 12%, transparent);
+}
+
+.scroll-row {
+  scrollbar-width: none;
+}
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+  }
 }

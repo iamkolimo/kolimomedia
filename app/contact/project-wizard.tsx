@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { Arrow } from "@/components/arrow";
 import { BUDGET_RANGES, PROJECT_TYPES, TIMELINES } from "@/lib/enquiry";
 import { submitContact, type ContactState } from "./actions";
 
@@ -26,15 +27,12 @@ export function ProjectWizard() {
 
   if (state.status === "success") {
     return (
-      <div className="rounded-2xl border border-accent/40 bg-accent/5 p-8">
-        <p className="font-mono text-xs uppercase tracking-widest text-accent">
-          Brief received
-        </p>
-        <h3 className="mt-3 text-2xl font-semibold tracking-tight">
-          Thanks. We&apos;ll be in touch.
-        </h3>
-        <p className="mt-3 text-foreground/70">
-          We read every brief. Expect a reply from a real person within two
+      <div role="status">
+        <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
+          Brief received. Thank you.
+        </h2>
+        <p className="mt-6 max-w-[44ch] text-lg leading-relaxed">
+          We read every one. Expect a reply from a real person within two
           working days.
         </p>
       </div>
@@ -60,7 +58,7 @@ export function ProjectWizard() {
   };
 
   return (
-    <form action={formAction} className="space-y-8">
+    <form action={formAction} className="relative max-w-2xl space-y-10">
       {/* Honeypot — visually hidden, off-screen, skipped by keyboard and screen
           readers. Real users never see it; bots that fill every input get
           silently dropped by the action. */}
@@ -89,15 +87,15 @@ export function ProjectWizard() {
 
       {/* Progress */}
       <div className="flex items-center justify-between">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">
-          {STEPS[step - 1].label} · Step {step} of {STEPS.length}
+        <p className="font-semibold" aria-live="polite">
+          Step {step} of {STEPS.length}: {STEPS[step - 1].label}
         </p>
-        <div className="flex gap-1.5" aria-hidden>
+        <div className="flex gap-1" aria-hidden>
           {STEPS.map((s) => (
             <span
               key={s.n}
-              className={`h-1 w-8 rounded-full transition ${
-                s.n <= step ? "bg-accent" : "bg-border"
+              className={`h-2 w-10 transition-colors duration-300 ${
+                s.n <= step ? "bg-ink" : "bg-ink/15"
               }`}
             />
           ))}
@@ -107,10 +105,10 @@ export function ProjectWizard() {
       {/* Step 1 — what do you need */}
       {step === 1 && (
         <fieldset>
-          <legend className="text-xl font-medium tracking-tight">
+          <legend className="text-3xl font-bold leading-tight tracking-[-0.025em] lg:text-4xl">
             What kind of work do you need?
           </legend>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <div className="mt-8 grid gap-2 sm:grid-cols-2">
             {PROJECT_TYPES.map((t) => (
               <button
                 key={t}
@@ -120,10 +118,10 @@ export function ProjectWizard() {
                   setStepError("");
                 }}
                 aria-pressed={projectType === t}
-                className={`rounded-xl border px-5 py-4 text-left text-sm transition ${
+                className={`min-h-20 px-5 py-4 text-left text-xl font-bold tracking-[-0.015em] transition-colors duration-200 ${
                   projectType === t
-                    ? "border-accent bg-accent/10 text-foreground"
-                    : "border-border text-foreground/80 hover:border-accent/60"
+                    ? "bg-ink text-marigold"
+                    : "bg-ink/[0.07] hover:bg-marigold"
                 }`}
               >
                 {t}
@@ -135,9 +133,9 @@ export function ProjectWizard() {
 
       {/* Step 2 — the project */}
       {step === 2 && (
-        <div className="space-y-6">
+        <div className="space-y-8">
           <label className="block">
-            <span className="text-xl font-medium tracking-tight">
+            <span className="block text-3xl font-bold leading-tight tracking-[-0.025em] lg:text-4xl">
               Tell us about the project.
             </span>
             <textarea
@@ -151,19 +149,19 @@ export function ProjectWizard() {
               }}
               maxLength={4000}
               placeholder="What you're making, who it's for, and anything already decided."
-              className="mt-4 block w-full rounded-lg border border-border bg-background px-4 py-3 text-base text-foreground outline-none transition placeholder:text-muted/60 focus:border-accent"
+              className="field mt-6 resize-y"
             />
           </label>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             <label className="block">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
+              <span className="font-semibold">
                 Budget (optional)
               </span>
               <select
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="mt-2 block h-12 w-full appearance-none rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition focus:border-accent"
+                className="field"
               >
                 <option value="">Select one…</option>
                 {BUDGET_RANGES.map((b) => (
@@ -174,13 +172,13 @@ export function ProjectWizard() {
               </select>
             </label>
             <label className="block">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
+              <span className="font-semibold">
                 Timeline (optional)
               </span>
               <select
                 value={timeline}
                 onChange={(e) => setTimeline(e.target.value)}
-                className="mt-2 block h-12 w-full appearance-none rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition focus:border-accent"
+                className="field"
               >
                 <option value="">Select one…</option>
                 {TIMELINES.map((t) => (
@@ -196,16 +194,16 @@ export function ProjectWizard() {
 
       {/* Step 3 — about you */}
       {step === 3 && (
-        <div className="space-y-6">
+        <div className="space-y-8">
           <div>
-            <p className="text-xl font-medium tracking-tight">
+            <p className="text-3xl font-bold leading-tight tracking-[-0.025em] lg:text-4xl">
               Where should we send our reply?
             </p>
-            <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs text-muted">
+            <div className="mt-5 flex flex-wrap gap-2 font-semibold">
               {[projectType, budget, timeline].filter(Boolean).map((v) => (
                 <span
                   key={v}
-                  className="rounded-full border border-border px-3 py-1"
+                  className="bg-marigold px-3 py-1"
                 >
                   {v}
                 </span>
@@ -213,60 +211,59 @@ export function ProjectWizard() {
             </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             <label className="block">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                Your name <span className="text-accent">*</span>
+              <span className="font-semibold">
+                Your name
               </span>
               <input
                 type="text"
                 name="name"
                 required
                 autoComplete="name"
-                className="mt-2 block h-12 w-full rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition focus:border-accent"
+                className="field"
               />
             </label>
             <label className="block">
-              <span className="font-mono text-xs uppercase tracking-widest text-muted">
-                Email <span className="text-accent">*</span>
+              <span className="font-semibold">
+                Email
               </span>
               <input
                 type="email"
                 name="email"
                 required
                 autoComplete="email"
-                className="mt-2 block h-12 w-full rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition focus:border-accent"
+                className="field"
               />
             </label>
           </div>
           <label className="block">
-            <span className="font-mono text-xs uppercase tracking-widest text-muted">
+            <span className="font-semibold">
               Company / brand (optional)
             </span>
             <input
               type="text"
               name="company"
               autoComplete="organization"
-              className="mt-2 block h-12 w-full rounded-lg border border-border bg-background px-4 text-base text-foreground outline-none transition focus:border-accent"
+              className="field"
             />
           </label>
         </div>
       )}
 
       {(stepError || state.status === "error") && (
-        <p className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <p role="alert" className="font-semibold text-[#b3261e]">
           {stepError || (state.status === "error" ? state.message : "")}
         </p>
       )}
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-3">
         {step > 1 && (
           <button
             type="button"
             onClick={back}
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-border px-6 text-sm font-medium transition hover:border-accent hover:text-accent"
+            className="btn btn-ghost"
           >
-            <span aria-hidden>←</span>
             Back
           </button>
         )}
@@ -274,23 +271,23 @@ export function ProjectWizard() {
           <button
             type="button"
             onClick={next}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90"
+            className="btn"
           >
             Continue
-            <span aria-hidden>→</span>
+            <Arrow />
           </button>
         ) : (
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90 disabled:opacity-60"
+            className="btn disabled:opacity-60"
           >
             {pending ? "Sending…" : "Send brief"}
-            {!pending && <span aria-hidden>→</span>}
+            {!pending && <Arrow />}
           </button>
         )}
         {step === STEPS.length && (
-          <p className="text-xs text-muted">We reply within two working days.</p>
+          <p className="ml-2 text-ink/75">We reply within two working days.</p>
         )}
       </div>
     </form>

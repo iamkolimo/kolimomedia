@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Nav } from "@/components/nav";
@@ -8,15 +8,13 @@ import { OrganizationSchema, WebsiteSchema } from "@/components/schema";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
+  axes: ["wdth"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = { themeColor: "#ffb021" };
 
 export const metadata: Metadata = {
   title: {
@@ -65,9 +63,10 @@ export default function RootLayout({
   return (
     <html
       lang="en-NG"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      className={`${archivo.variable} h-full`}
+      data-scroll-behavior="smooth"
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-paper text-ink">
         <OrganizationSchema />
         <WebsiteSchema />
         <Nav />
