@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 
 export type JournalPost = {
   slug: string;
@@ -110,9 +111,9 @@ export const posts: JournalPost[] = [
           If you answered yes to the first two and no to the third, you want
           a documentary-style brand film. Call it that and brief accordingly.
           We wrote a{" "}
-          <a href="/journal/how-to-brief-a-creative-agency-in-nigeria">
+          <Link href="/journal/how-to-brief-a-creative-agency-in-nigeria">
             separate note
-          </a>{" "}
+          </Link>{" "}
           on what makes a brief work, if it helps.
         </p>
 

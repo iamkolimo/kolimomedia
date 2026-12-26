@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ShowreelPlayer } from "./showreel-player";
+import { Cta } from "@/components/cta";
+import { ProjectFigure } from "@/components/project-figure";
+import { Reel } from "@/components/reel";
+import { projects, stills } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Selected Work from Across Nigeria",
@@ -10,109 +12,105 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
 };
 
-const photos = [
-  {
-    src: "/portfolio/photo-01.jpg",
-    alt: "Founder mapping truck-centre logistics on a whiteboard — Moniepoint brand film.",
-    portrait: false,
-  },
-  {
-    src: "/portfolio/photo-02.jpg",
-    alt: "Restaurateur watching the open kitchen at Chef Stone — Moniepoint brand film.",
-    portrait: false,
-  },
-  {
-    src: "/portfolio/photo-03.jpg",
-    alt: "Keynote on stage at DevFest Lagos — event coverage.",
-    portrait: false,
-  },
-  {
-    src: "/portfolio/photo-04.jpg",
-    alt: "Aerial view of the Lagos waterfront and skyline.",
-    portrait: false,
-  },
-  {
-    src: "/portfolio/photo-05.jpg",
-    alt: "Signature cocktail at Marks at the Park — hospitality campaign.",
-    portrait: true,
-  },
-  {
-    src: "/portfolio/photo-06.jpg",
-    alt: "Guests toasting over dinner at Marks at the Park — hospitality campaign.",
-    portrait: true,
-  },
+const frames = [
+  stills.bottle,
+  stills.cyclist,
+  stills.guest,
+  stills.village,
+  stills.tuxedo,
+  stills.classroom,
+  stills.friends,
+  stills.podium,
+  stills.pour,
+  stills.stage,
 ];
 
 export default function PortfolioPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-6 pb-12 pt-20 lg:px-10 lg:pb-16 lg:pt-32">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            Work
-          </p>
-          <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            Selected projects from across the studio.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            A cross-section of work from the past three years. Production,
-            marketing, creative direction, and the in-between.
-          </p>
-        </div>
-      </section>
-
-      {/* Showcase: vertical video + grid of six photos */}
-      <section>
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
-          <div className="grid gap-4 lg:grid-cols-[5fr_7fr]">
-            {/* Vertical 9:16 reel — hosted on Mux. */}
-            <figure className="relative aspect-[9/16] overflow-hidden rounded-xl border border-border bg-black">
-              <ShowreelPlayer playbackId="00QItCw01SzTNB9SIDfJB3A4RihSIg6mgrN5W5ZdbvS5Q" />
-            </figure>
-
-            {/* Six photos in a responsive grid — landscape stills up top,
-                portrait stills share the final row as taller tiles. */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {photos.map((photo) => (
-                <figure
-                  key={photo.src}
-                  className={`relative overflow-hidden rounded-xl border border-border bg-gradient-to-br from-zinc-900 to-zinc-950 ${
-                    photo.portrait ? "aspect-[2/3]" : "aspect-video"
-                  }`}
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
-                    className="object-cover"
-                  />
-                </figure>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="border-t border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-            <p className="max-w-md text-balance text-lg text-foreground/80">
-              Have a project that needs the same treatment? We&apos;d love to
-              read the brief.
+      <div className="bg-ink text-paper">
+        <section className="gutter grid gap-12 pb-20 pt-[calc(var(--header-h)+3rem)] lg:grid-cols-12 lg:gap-x-8 lg:pb-32 lg:pt-[calc(var(--header-h)+6rem)]">
+          <div className="lg:col-span-8">
+            <h1 className="display max-w-[11ch] text-[clamp(3rem,9.4vw,9.5rem)]">
+              Selected projects from across the studio.
+            </h1>
+            <p className="mt-8 max-w-[48ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+              A cross-section of work from the past three years. Production,
+              marketing, creative direction, and the in-between.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90"
-            >
-              Start a project
-              <span aria-hidden>→</span>
-            </Link>
           </div>
-        </div>
-      </section>
+          <Reel
+            className="unveil w-full lg:col-span-4"
+            sizes="(min-width: 1024px) 31vw, 92vw"
+          />
+        </section>
+
+        <section
+          aria-label="Projects"
+          className="grid gap-y-14 pb-24 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20 lg:pb-40"
+        >
+          <ProjectFigure
+            project={projects.chefStone}
+            sizes="100vw"
+            className="lg:col-span-12 [&_figcaption]:px-[clamp(1.25rem,3.4vw,3.5rem)]"
+          />
+          <ProjectFigure
+            project={projects.marksToast}
+            sizes="(min-width: 1024px) 38vw, 70vw"
+            className="w-[70%] pl-[clamp(1.25rem,3.4vw,3.5rem)] lg:col-span-5 lg:w-full"
+          />
+          <ProjectFigure
+            project={projects.marksCocktail}
+            sizes="(min-width: 1024px) 30vw, 70vw"
+            className="ml-auto w-[70%] pr-[clamp(1.25rem,3.4vw,3.5rem)] lg:col-span-4 lg:col-start-9 lg:w-full lg:self-end"
+          />
+          <ProjectFigure
+            project={projects.truckCentre}
+            sizes="(min-width: 1024px) 75vw, 100vw"
+            className="lg:col-span-9 lg:col-start-4 [&_figcaption]:px-[clamp(1.25rem,3.4vw,3.5rem)]"
+          />
+          <ProjectFigure
+            project={projects.devfest}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="lg:col-span-6 lg:pl-[clamp(1.25rem,3.4vw,3.5rem)] [&_figcaption]:px-[clamp(1.25rem,3.4vw,3.5rem)] lg:[&_figcaption]:px-0"
+          />
+          <ProjectFigure
+            project={projects.lagos}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="lg:col-span-6 lg:pr-[clamp(1.25rem,3.4vw,3.5rem)] [&_figcaption]:px-[clamp(1.25rem,3.4vw,3.5rem)] lg:[&_figcaption]:px-0"
+          />
+        </section>
+
+        <section aria-labelledby="frames" className="pb-24 lg:pb-36">
+          <h2 id="frames" className="display gutter text-[clamp(2.25rem,5vw,4.5rem)]">
+            Frames from the reel
+          </h2>
+          <ul
+            tabIndex={0}
+            aria-label="Stills from the showreel, scrolls sideways"
+            className="scroll-row mt-10 flex snap-x gap-2 overflow-x-auto px-[clamp(1.25rem,3.4vw,3.5rem)] [scroll-padding-inline:clamp(1.25rem,3.4vw,3.5rem)] lg:mt-14"
+          >
+            {frames.map((still) => (
+              <li
+                key={still.src}
+                className="relative aspect-[9/16] w-[58vw] shrink-0 snap-start sm:w-[34vw] lg:w-[21vw]"
+              >
+                <Image
+                  src={still.src}
+                  alt={still.alt}
+                  fill
+                  sizes="(min-width: 1024px) 21vw, (min-width: 640px) 34vw, 58vw"
+                  className="object-cover"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <Cta title="Want the same treatment?">
+        Have a project in mind? We&apos;d love to read the brief.
+      </Cta>
     </>
   );
 }

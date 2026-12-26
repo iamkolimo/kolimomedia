@@ -1,97 +1,63 @@
 import Link from "next/link";
-import Image from "next/image";
 import { navLinks, site } from "@/lib/site";
+import { Logo } from "./logo";
+
+const socials = [
+  { href: site.social.instagram, label: "Instagram" },
+  { href: site.social.twitter, label: "X / Twitter" },
+  { href: site.social.linkedin, label: "LinkedIn" },
+  { href: site.social.facebook, label: "Facebook" },
+];
 
 export function Footer() {
   return (
-    <footer className="border-t border-border/60 bg-background">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Link href="/" aria-label={site.name} className="inline-flex items-center">
-              <Image
-                src="/logo.png"
-                alt={site.name}
-                width={1695}
-                height={512}
-                className="h-12 w-auto"
-              />
-            </Link>
-            <p className="mt-6 max-w-sm text-balance text-2xl font-medium leading-snug">
-              {site.tagline}
-            </p>
-            <p className="mt-4 text-sm text-muted">
-              Building brands from {site.location} since {site.founded}.
-            </p>
-          </div>
+    <footer className="gutter bg-ink pb-8 pt-16 text-paper lg:pt-24">
+      <div className="flex flex-col justify-between gap-14 lg:flex-row">
+        <div>
+          <p className="max-w-[22ch] text-2xl font-semibold leading-snug lg:text-3xl">
+            Building brands from {site.location} since {site.founded}.
+          </p>
+          <a
+            href={`mailto:${site.email}`}
+            className="link mt-6 inline-block text-lg font-semibold text-marigold"
+          >
+            {site.email}
+          </a>
+        </div>
 
-          <div className="md:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
-              Sitemap
-            </h3>
-            <ul className="mt-4 space-y-2">
+        <div className="grid grid-cols-2 gap-x-14 sm:gap-x-24">
+          <nav aria-label="Footer">
+            <ul>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-accent">
+                  <Link href={link.href} className="inline-block py-1.5 text-lg hover:text-marigold">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="md:col-span-4">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-muted">
-              Get in touch
-            </h3>
-            <address className="not-italic">
-              <ul className="mt-4 space-y-2 text-sm">
-                <li>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="hover:text-accent"
-                  >
-                    {site.email}
-                  </a>
-                </li>
-                <li className="text-muted">{site.location}</li>
-              </ul>
-            </address>
-
-            <div className="mt-6 flex flex-wrap gap-3 text-sm">
-              <a
-                href={site.social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent"
-              >
-                Instagram
-              </a>
-              <a
-                href={site.social.twitter}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent"
-              >
-                X / Twitter
-              </a>
-              <a
-                href={site.social.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-border px-3 py-1 hover:border-accent hover:text-accent"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-16 flex flex-col items-start justify-between gap-2 border-t border-border/60 pt-6 text-xs text-muted md:flex-row md:items-center">
-          <p>© {new Date().getFullYear()} Kolimo Multimedia. All rights reserved.</p>
-          <p className="font-mono">Made in Nigeria.</p>
+          </nav>
+          <ul>
+            {socials.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block py-1.5 text-lg hover:text-marigold"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
+
+      <Logo tone="paper" sizes="100vw" className="mt-20 h-auto w-full lg:mt-28" />
+      <p className="mt-10 text-sm text-paper/70">
+        © {new Date().getFullYear()} {site.name}. All rights reserved.
+      </p>
     </footer>
   );
 }

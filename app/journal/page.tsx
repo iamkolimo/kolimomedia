@@ -1,5 +1,5 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import { PostList } from "@/components/post-list";
 import { posts } from "@/lib/journal";
 
 export const metadata: Metadata = {
@@ -9,69 +9,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/journal" },
 };
 
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-NG", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export default function JournalPage() {
   return (
-    <>
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-6 pb-12 pt-20 lg:px-10 lg:pb-16 lg:pt-32">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            Journal
-          </p>
-          <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            Notes on the work.
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/80">
-            Short pieces on creative practice: briefs, projects, the craft.
-            Written from our studio in Nigeria.
-          </p>
-        </div>
-      </section>
-
-      <section>
-        <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-20">
-          <ul className="space-y-px overflow-hidden rounded-2xl border border-border bg-border">
-            {posts.map((post) => (
-              <li key={post.slug}>
-                <Link
-                  href={`/journal/${post.slug}`}
-                  className="group flex flex-col gap-3 bg-background p-8 transition hover:bg-background/80 md:p-12"
-                >
-                  <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted">
-                    <time dateTime={post.publishedAt}>
-                      {formatDate(post.publishedAt)}
-                    </time>
-                    <span aria-hidden>·</span>
-                    <span>{post.readingTime}</span>
-                  </div>
-                  <h2 className="text-2xl font-medium tracking-tight md:text-3xl">
-                    {post.title}
-                  </h2>
-                  <p className="max-w-2xl text-base leading-relaxed text-foreground/70">
-                    {post.description}
-                  </p>
-                  <span className="mt-2 inline-flex items-center gap-2 text-sm text-accent">
-                    Read
-                    <span
-                      aria-hidden
-                      className="transition group-hover:translate-x-1"
-                    >
-                      →
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    </>
+    <section className="gutter bg-paper pb-24 pt-[calc(var(--header-h)+3rem)] lg:pb-36 lg:pt-[calc(var(--header-h)+6rem)]">
+      <h1 className="display text-[clamp(3.25rem,11vw,11rem)]">Notes on the work.</h1>
+      <p className="mt-8 max-w-[48ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+        Short pieces on creative practice: briefs, projects, the craft. Written
+        from our studio in Nigeria.
+      </p>
+      <div className="lg:mt-24">
+        <PostList posts={posts} as="h2" />
+      </div>
+    </section>
   );
 }

@@ -1,6 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Cta } from "@/components/cta";
 import { site } from "@/lib/site";
+import { stills } from "@/lib/work";
+
+const faces = [stills.friends, stills.classroom, stills.couple, stills.stage];
 
 export const metadata: Metadata = {
   title: "About · A Creative Agency in Nigeria",
@@ -27,113 +31,64 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-6 pb-20 pt-20 lg:px-10 lg:pb-28 lg:pt-32">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            About
-          </p>
-          <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold tracking-tight md:text-6xl">
-            A multimedia studio building brands worth watching, from {site.location}.
+      <section className="bg-paper pt-[calc(var(--header-h)+3rem)] lg:pt-[calc(var(--header-h)+6rem)]">
+        <div className="gutter">
+          <h1 className="display max-w-[15ch] text-[clamp(2.75rem,8.6vw,8.75rem)]">
+            A multimedia studio building brands worth watching, from{" "}
+            {site.location}.
           </h1>
-
-          <div className="mt-12 grid gap-12 md:grid-cols-12">
-            <div className="md:col-span-7">
-              <p className="text-lg leading-relaxed text-foreground/80">
-                Kolimo Multimedia is a creative agency and media company
-                founded in {site.founded}, a one-stop shop for organisations
-                across Nigeria that want to build their brand and reach their
-                audience. We pair strategic thinking with serious craft across
-                production, digital marketing, creative direction, and web &
-                app solutions, so every touchpoint pulls in the same
-                direction.
-              </p>
-              <p className="mt-6 text-lg leading-relaxed text-foreground/80">
-                We work with brands of all sizes: ambitious local businesses,
-                established institutions, and the people behind them. The work
-                is varied; the standard is not.
-              </p>
-            </div>
-
-            <aside className="md:col-span-5">
-              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
-                <div className="bg-background p-6">
-                  <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                    Founded
-                  </dt>
-                  <dd className="mt-2 text-3xl font-semibold">{site.founded}</dd>
-                </div>
-                <div className="bg-background p-6">
-                  <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                    Based in
-                  </dt>
-                  <dd className="mt-2 text-3xl font-semibold">Nigeria</dd>
-                </div>
-                <div className="bg-background p-6">
-                  <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                    Disciplines
-                  </dt>
-                  <dd className="mt-2 text-3xl font-semibold">4</dd>
-                </div>
-                <div className="bg-background p-6">
-                  <dt className="font-mono text-xs uppercase tracking-widest text-muted">
-                    Working with
-                  </dt>
-                  <dd className="mt-2 text-3xl font-semibold">Brands &amp; people</dd>
-                </div>
-              </dl>
-            </aside>
-          </div>
         </div>
-      </section>
 
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <p className="font-mono text-xs uppercase tracking-widest text-muted">
-            How we work
+        <div className="mt-14 grid grid-cols-2 lg:mt-24 lg:grid-cols-4">
+          {faces.map((still) => (
+            <div key={still.src} className="frame aspect-[4/5] lg:aspect-[3/4]">
+              <Image
+                src={still.src}
+                alt={still.alt}
+                fill
+                sizes="(min-width: 1024px) 25vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="gutter grid gap-8 py-20 text-xl leading-relaxed lg:grid-cols-12 lg:py-32 lg:text-2xl lg:leading-relaxed">
+          <p className="lg:col-span-6 lg:col-start-1">
+            Kolimo Multimedia is a creative agency and media company founded in{" "}
+            {site.founded}, a one-stop shop for organisations across Nigeria
+            that want to build their brand and reach their audience.
           </p>
-          <h2 className="mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-tight md:text-5xl">
-            Three things we keep coming back to.
-          </h2>
-
-          <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
-            {principles.map((p, i) => (
-              <article key={p.title} className="bg-background p-8">
-                <span className="font-mono text-xs text-muted">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="mt-6 text-xl font-medium tracking-tight">
-                  {p.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-                  {p.body}
-                </p>
-              </article>
-            ))}
-          </div>
+          <p className="lg:col-span-5 lg:col-start-8">
+            We pair strategic thinking with serious craft across production,
+            digital marketing, creative direction, and web & app solutions, so
+            every touchpoint pulls in the same direction.
+          </p>
         </div>
       </section>
 
-      <section>
-        <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
-          <div className="flex flex-col items-start gap-8 rounded-3xl border border-border bg-gradient-to-br from-zinc-900/40 to-zinc-950 p-10 md:flex-row md:items-center md:justify-between md:p-16">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted">
-                Working together
-              </p>
-              <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight md:text-5xl">
-                Have a brief? We&apos;d love to read it.
-              </h2>
-            </div>
-            <Link
-              href="/contact"
-              className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-full bg-accent px-6 text-sm font-medium text-accent-foreground transition hover:opacity-90"
+      <section className="gutter bg-ink py-20 text-paper lg:py-32">
+        <h2 className="max-w-[30ch] text-2xl font-semibold leading-snug lg:text-3xl">
+          Three things we keep coming back to.
+        </h2>
+        <ul className="mt-10 lg:mt-14">
+          {principles.map((p) => (
+            <li
+              key={p.title}
+              className="grid gap-5 border-t-2 border-paper py-9 lg:grid-cols-12 lg:gap-8 lg:py-12"
             >
-              Get in touch
-              <span aria-hidden>→</span>
-            </Link>
-          </div>
-        </div>
+              <h3 className="display max-w-[12ch] text-[clamp(2.25rem,5.4vw,5.5rem)] lg:col-span-7">
+                {p.title}
+              </h3>
+              <p className="max-w-[48ch] text-lg leading-relaxed lg:col-span-5 lg:self-end">
+                {p.body}
+              </p>
+            </li>
+          ))}
+        </ul>
       </section>
+
+      <Cta title="Have a brief? We’d love to read it." label="Get in touch" />
     </>
   );
 }
